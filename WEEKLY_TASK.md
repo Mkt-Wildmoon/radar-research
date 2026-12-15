@@ -20,13 +20,13 @@ Local events and park alerts in and around the Montseny from today to 6 months a
 - **alerts**: park and road notices that change access: road closures or works on the BV-5114, BV-5301, C-35, GI-552, GI-543 and the roads to Santa Fe, Sant Marçal and Turó de l'Home; closed paths or areas; restrictions in the Parc Natural del Montseny; big events that will fill roads or car parks. (Fire-risk limits are shown live from Pla Alfa; do not copy them.)
 - **sky / seasonal** only, as above.
 
-Towns (use these exact codes in `town`): aiguafreda, arbucies, breda, campins, canoves-i-samalus, el-brull, figaro-montmany, fogars-de-montclus, gualba, la-garriga, montseny, riells-i-viabrea, sant-celoni, sant-esteve-de-palautordera, sant-feliu-de-buixalleu, sant-pere-de-vilamajor, seva, tagamanent, viladrau. Use barcelona only for very large Barcelona events that change traffic to the Montseny. For park-wide items leave `town` out and set `scope` to `montseny`.
+Towns (use these exact codes in `town`): aiguafreda, arbucies, breda, campins, canovelles, canoves-i-samalus, cardedeu, centelles, el-brull, figaro-montmany, fogars-de-montclus, gualba, la-garriga, montseny, riells-i-viabrea, sant-antoni-de-vilamajor, sant-celoni, sant-esteve-de-palautordera, sant-feliu-de-buixalleu, sant-pere-de-vilamajor, seva, tagamanent, viladrau. Use barcelona only for very large Barcelona events that change traffic to the Montseny. For park-wide items leave `town` out and set `scope` to `montseny`.
 
 ## Where to look
 
 Every item must link to a primary source (town hall, park, organiser, public body) that states the date, in `source_url`.
 
-1. Each town hall's own website (agenda, news, "festa major" pages), for the 19 towns above.
+1. Each town hall's own website (agenda, news, "festa major" pages), for the 23 towns above.
 2. Parc Natural del Montseny: https://parcs.diba.cat/web/montseny (agenda and notices), and Diputació de Barcelona notices.
 3. The organiser's own website for fairs, races and festivals.
 4. Servei Català de Trànsit (https://transit.gencat.cat) and the Generalitat for road closures.
