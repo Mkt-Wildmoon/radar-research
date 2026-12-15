@@ -5,12 +5,14 @@ import { checkResearch } from "./research-rules.mjs";
 
 let data;
 try {
-  data = JSON.parse(readFileSync(new URL("./events.json", import.meta.url), "utf8"));
+  data = JSON.parse(
+    readFileSync(new URL("./events.json", import.meta.url), "utf8"),
+  );
 } catch (e) {
   console.error(`error: events.json is not valid JSON (${e.message})`);
   process.exit(1);
 }
-const errors = checkResearch(data);
+const errors = checkResearch(data, { strict: true });
 for (const e of errors) console.error(`error: ${e}`);
 if (errors.length) {
   console.error(`${errors.length} error(s). Fix them before pushing.`);

@@ -78,9 +78,11 @@ export function madridToday(now = Date.now()) {
 
 /**
  * Checks a parsed events.json. Returns a list of plain-English errors (empty = fine).
+ * strict: also refuse items that ended more than 30 days ago (used by the weekly task and the weekly
+ *   merge; not at app builds, so an old file never blocks a code update).
  * maxAgeDays: when set, last_run_utc must be at most that many days old (used by the weekly merge).
  */
-export function checkResearch(data, { now = Date.now(), maxAgeDays = null } = {}) {
+export function checkResearch(data, { now = Date.now(), maxAgeDays = null, strict = false } = {}) {
   const errors = [];
   if (!data || typeof data !== "object" || Array.isArray(data)) return ["the file must be a JSON object"];
   for (const k of Object.keys(data)) if (k !== "last_run_utc" && k !== "items") errors.push(`unknown top-level field "${logSafe(k)}"`);
@@ -125,7 +127,7 @@ export function checkResearch(data, { now = Date.now(), maxAgeDays = null } = {}
     if (start !== null && end !== null) {
       if (end < start) bad("end is before start");
       if (end - start > 366) bad("longer than a year");
-      if (end < today - 30) bad("ended more than 30 days ago: drop it");
+      if (strict && end < today - 30) bad("ended more than 30 days ago: drop it");
       if (start > today + 400) bad("more than 400 days ahead");
     }
     if (it.time_utc !== undefined && it.time_utc !== null && !UTC_MINUTE.test(s("time_utc")))
