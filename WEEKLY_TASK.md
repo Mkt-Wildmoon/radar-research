@@ -92,7 +92,7 @@ Chosen on 2026-12-15 from what the first research found useful. Check them every
 
 ## Things a person must see
 
-Some findings are not items but need a person. Put each as one line starting with `WATCH:` in the commit message (below the first line); the app's merge job turns them into an email to the team. Only these:
+Some findings are not items but need a person. Put each as one line starting with `WATCH:` in the commit message (below the first line); the app's merge job turns them into one email to the app's owner (not to the whole team), who checks each at its official source. Only these:
 
 - The Generalitat's order of next year's **local holidays** per town (DOGC, "festes locals") is out. Never add the holidays yourself: write `WATCH: local holidays order for <year> is out: <link>`.
 - Next year's **Catalan holidays** order or **school calendar** is out (same rule: a WATCH line with the link, never items).
