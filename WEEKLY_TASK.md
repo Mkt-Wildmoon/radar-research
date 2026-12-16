@@ -22,7 +22,7 @@ Local events and park alerts in and around the Montseny from today to 6 months a
 - **alerts**: park and road notices that change access: road closures or works on the BV-5114, BV-5301, C-35, GI-552, GI-543 and the roads to Santa Fe, Sant Marçal and Turó de l'Home; closed paths or areas; restrictions in the Parc Natural del Montseny; big events that will fill roads or car parks. Also:
   - **wild-boar hunt days** (batudes de senglar) on paths and areas near the campsite, when a hunting society, town hall or the park posts the dates (type `hunt`). Never say an area is safe; only state what the notice says.
   - **parking and access limits**: car parks closed or full, access controls or paid access on busy days (Santa Fe, Sant Marçal, Turó de l'Home, Coll Formic), as published by the park or a town hall (type `parking`). Never copy the parking price.
-  - **the seasonal park bus** (the Montseny bus lines that run on weekends and holidays), its first and last day of the season (type `bus`).
+  - **the seasonal park bus** (the Montseny bus lines that run on weekends and holidays): two one-day items, its first day and its last day of the season (type `bus`), never one item lasting months.
   (Fire-risk limits are shown live from Pla Alfa; do not copy them.)
 - **sky / seasonal** only, as above.
 
@@ -81,7 +81,7 @@ Chosen on 2026-12-15 from what the first research found useful. Check them every
 - Only these fields are allowed: category, type, title_en, title_es, title_original, start, end, time_utc, night, town, scope, description_en, description_es, source_url, status, last_checked, weekday.
 - `type`: one short lowercase word, or words joined by hyphens (fair, festa-major, market, race, concert, parade, nativity, road-closure, path-closure, seasonal...).
 - Dates are plain `YYYY-MM-DD` in Madrid time. `end` is the last day (same as `start` for one-day events). Add `time_utc` (`YYYY-MM-DDTHH:MMZ`) only when the source gives a start time; convert from Madrid time (UTC+1 in winter, UTC+2 from the last Sunday of March to the last Sunday of October).
-- `weekday` (optional, 0 = Monday … 6 = Sunday): when the source names the weekday, add it; the checker then makes sure it matches the date.
+- `weekday` (optional, 0 = Monday … 6 = Sunday): the weekday of `start`, when the source names it; the checker then makes sure it matches `start`.
 - `status`: `confirmed` when the primary source states this year's date; `expected` when it is the usual date but not yet published; `cancelled` when the source says it is cancelled (keep the item so the team sees it).
 - Titles: max 120 characters, descriptions max 280. Both languages are required for titles. Never mention prices (words like price, preu, precio, €, euros are refused).
 - `source_url` must be an `https` link.
@@ -105,7 +105,7 @@ Some findings are not items but need a person. Put each as one line starting wit
    git fetch origin 'refs/heads/claude/research-*:refs/remotes/origin/claude/research-*'
    git checkout -b claude/research-YYYY-MM-DD origin/main
    ```
-   (today's date in Madrid). Start from the newest research branch's file: `git checkout origin/claude/research-<newest date> -- events.json`. If a branch with today's date already exists (a second run today), start from it instead and push your commit on top of it (never force-push).
+   (today's date in Madrid). Start from the newest research branch's file: `git checkout origin/claude/research-<newest date> -- events.json`. If a branch with today's date already exists (a second run today), start from it instead and push your commit on top of it (never force-push); repeat in your commit message any `WATCH:` lines of the earlier commit that still apply, because only the newest commit message is read.
 2. Do the research and update `events.json`.
 3. Run `node check.mjs` and fix every error it reports. Never change the checker.
 4. Before pushing, re-open the source of every item whose date you added or changed this week and confirm the date once more. Remove any you cannot confirm, or mark them `expected`.
