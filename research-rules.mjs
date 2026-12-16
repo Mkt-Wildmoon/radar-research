@@ -174,3 +174,31 @@ export function checkResearch(data, { now = Date.now(), maxAgeDays = null, stric
   });
   return errors;
 }
+
+/** The event pages a weekly run must open: the distinct source pages of items not yet over, sorted. */
+export function sourcePages(items, today) {
+  const pages = new Set();
+  for (const i of Array.isArray(items) ? items : []) {
+    const end = i?.end ?? i?.start; // "end" may be left out for one-day items
+    if (typeof end === "string" && end >= today && typeof i?.source_url === "string") pages.add(i.source_url);
+  }
+  return [...pages].sort();
+}
+
+export const CHECKED_LINE = /^Checked: (\d+) of (\d+) event pages opened, (\d+) of 23 town sites, park pages (yes|no)[ \t]*$/m;
+
+/**
+ * Checks the "Checked:" line of a weekly research commit message against the file it comes with.
+ * null when the run shows it did the work, else the reason (one line) it is refused.
+ */
+export function checkedProblem(message, items, today, { share = 0.8, towns = 20 } = {}) {
+  const m = CHECKED_LINE.exec(String(message ?? ""));
+  if (!m) return 'The research has no "Checked:" line, so nothing shows its sources were opened. It was not loaded.';
+  const [opened, listed, townSites] = [m[1], m[2], m[3]].map(Number);
+  const need = Math.ceil(sourcePages(items, today).length * share);
+  if (opened > listed || townSites > 23) return `The research's "Checked:" line does not add up (${m[0].slice(9, 120)}). It was not loaded.`;
+  if (opened < need) return `The research opened ${opened} event pages; at least ${need} were needed. It was not loaded.`;
+  if (townSites < towns) return `The research looked at ${townSites} of the 23 town sites; at least ${towns} were needed. It was not loaded.`;
+  if (m[4] !== "yes") return "The research did not open the park's notice pages. It was not loaded.";
+  return null;
+}
