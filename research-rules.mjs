@@ -196,9 +196,11 @@ export function checkedProblem(message, items, today, { share = 0.8, towns = 20 
   if (!m) return 'The research has no "Checked:" line, so nothing shows its sources were opened. It was not loaded.';
   const [opened, listed, townSites] = [m[1], m[2], m[3]].map(Number);
   const need = Math.ceil(sourcePages(items, today).length * share);
-  if (opened > listed || townSites > 23) return `The research's "Checked:" line does not add up (${m[0].slice(9, 120)}). It was not loaded.`;
+  if (opened > listed || townSites > 23)
+    return `The research's "Checked:" line does not add up (${m[0].slice(9, 120)}). It was not loaded.`;
   if (opened < need) return `The research opened ${opened} event pages; at least ${need} were needed. It was not loaded.`;
-  if (townSites < towns) return `The research looked at ${townSites} of the 23 town sites; at least ${towns} were needed. It was not loaded.`;
+  if (townSites < towns)
+    return `The research looked at ${townSites} of the 23 town sites; at least ${towns} were needed. It was not loaded.`;
   if (m[4] !== "yes") return "The research did not open the park's notice pages. It was not loaded.";
   return null;
 }
