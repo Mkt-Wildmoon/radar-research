@@ -105,7 +105,7 @@ Some findings are not items but need a person. Put each as one line starting wit
    git fetch origin 'refs/heads/claude/research-*:refs/remotes/origin/claude/research-*'
    git checkout -b claude/research-YYYY-MM-DD origin/main
    ```
-   (today's date in Madrid). Start from the newest research branch's file: `git checkout origin/claude/research-<newest date> -- events.json`. If a branch with today's date already exists (a second run today), start from it instead and push your commit on top of it (never force-push); repeat in your commit message any `WATCH:` lines of the earlier commit that still apply, because only the newest commit message is read.
+   (today's date in Madrid). Start from the newest research branch's file: `git checkout origin/claude/research-<newest date> -- events.json`. If a branch with today's date already exists (a second run today), use it instead of a new one: `git checkout -B claude/research-YYYY-MM-DD origin/claude/research-YYYY-MM-DD`, then add your commit on top (never force-push). Repeat in your commit message any `WATCH:` lines of the earlier commit that still apply, because only the newest commit message is read.
 2. Do the research and update `events.json`.
 3. Run `node check.mjs` and fix every error it reports. Never change the checker.
 4. Before pushing, re-open the source of every item whose date you added or changed this week and confirm the date once more. Remove any you cannot confirm, or mark them `expected`.
