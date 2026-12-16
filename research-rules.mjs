@@ -57,7 +57,9 @@ const SKY_WORDS =
   /meteor|eclips|\bmoon|\blluna|\bluna\b|solstic|solstici|equino|perse[ií]d|gemin[ií]d|quadrant|quadr[aà]ntid|lyrid|l[ií]rid|leonid|orionid|draconid|estels|estrellas fugaces|planet|conjunc/i;
 const CONTROL = /[\u0000-\u0009\u000B-\u001F\u007F]/;
 const YMD = /^\d{4}-\d{2}-\d{2}$/;
-const UTC_MINUTE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?Z$/;
+const UTC_STAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?Z$/;
+// An event's time: the same pattern the app uses when it loads the file (no fractions of a second).
+const UTC_MINUTE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?Z$/;
 const DAY = 86400000;
 
 function dayNum(s) {
@@ -92,7 +94,7 @@ export function checkResearch(data, { now = Date.now(), maxAgeDays = null, stric
   for (const k of Object.keys(data)) if (k !== "last_run_utc" && k !== "items") errors.push(`unknown top-level field "${logSafe(k)}"`);
 
   const run = data.last_run_utc;
-  if (typeof run !== "string" || !UTC_MINUTE.test(run) || Number.isNaN(Date.parse(run))) {
+  if (typeof run !== "string" || !UTC_STAMP.test(run) || Number.isNaN(Date.parse(run))) {
     errors.push('last_run_utc must look like "2026-12-21T05:30:00Z"');
   } else {
     const t = Date.parse(run);
@@ -139,6 +141,9 @@ export function checkResearch(data, { now = Date.now(), maxAgeDays = null, stric
     if (it.night !== undefined && typeof it.night !== "boolean") bad("night must be true or false");
     if (it.weekday !== undefined && !(Number.isInteger(it.weekday) && it.weekday >= 0 && it.weekday <= 6))
       bad("weekday must be 0 (Monday) to 6");
+    // 1 Jan 1970 (day 0) was a Thursday, which is 3 when Monday is 0.
+    else if (it.weekday !== undefined && start !== null && (((start + 3) % 7) + 7) % 7 !== it.weekday)
+      bad("weekday does not match the start date");
     if (it.last_checked !== undefined && it.last_checked !== null) {
       const c = dayNum(it.last_checked);
       if (c === null || c > today + 1) bad("last_checked must be a real date, not in the future");
